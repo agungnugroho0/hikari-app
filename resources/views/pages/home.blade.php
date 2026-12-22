@@ -2,7 +2,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 @endpush
 
-<div wire:key="sensei-home-{{ $year }}-{{ $selectedNis }}" class="space-y-4 sm:space-y-5">
+<div wire:key="sensei-home-{{ $year }}-{{ $selectedNis }}" class="space-y-5 sm:space-y-6">
     <x-dashboard-header
         :foto="$foto"
         :nama="$nama"
@@ -11,29 +11,25 @@
 
     <x-menu-bar></x-menu-bar>
 
-    <section class="grid gap-3 sm:grid-cols-3">
+    <section class="grid gap-3 sm:grid-cols-2">
         <x-stat-card
-            title="Tahun"
-            :value="$year"
-        />
-
-        <x-stat-card
-            title="Total Lulus"
-            :value="$this->yearlyGraduationChart['year_total']"
-        />
-
-        <x-stat-card
-            title="Jumlah Siswa Kelas"
+            title="Siswa kelas {{ $sensei?->kelas?->nama_kelas ?? '-' }}"
             :value="$this->studentOptions->count()"
-            :description="'Siswa aktif di kelas ' . ($sensei?->kelas?->nama_kelas ?? '-')"
+            description="Jumlah siswa aktif di kelas yang Anda ampu"
+        />
+
+        <x-stat-card
+            title="Kelulusan {{ $year }}"
+            :value="$this->yearlyGraduationChart['year_total']"
+            description="Total siswa lulus pada tahun terpilih"
         />
     </section>
 
-    <section class="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
-        <article class="rounded-[28px] border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+    <section class="grid min-w-0 gap-4">
+        <article class="min-w-0 rounded-[28px] border border-neutral-200/80 bg-white p-4 shadow-sm shadow-neutral-900/5 sm:p-6">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 class="text-lg font-semibold text-neutral-900">Grafik Kelulusan</h2>
+                    <h2 class="text-lg font-bold uppercase tracking-wide text-neutral-900">Grafik Kelulusan Siswa</h2>
                     <p class="text-sm text-neutral-500">Kelulusan siswa per bulan untuk kelas yang Anda ampu.</p>
                 </div>
 
@@ -46,8 +42,8 @@
                 </label>
             </div>
 
-            <div class="mt-5 rounded-3xl bg-neutral-50 p-3 sm:p-4">
-                <div class="h-64 sm:h-72" wire:ignore>
+            <div class="mt-5 min-w-0 overflow-hidden rounded-3xl bg-white p-2 sm:p-4">
+                <div class="relative h-80 w-full sm:h-96" wire:ignore>
                     <canvas id="sensei-graduation-chart"></canvas>
                 </div>
             </div>

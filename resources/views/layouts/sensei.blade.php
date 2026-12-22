@@ -21,7 +21,7 @@
         <div class="mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6 lg:px-6">
             <livewire:announcement-center />
             {{ $slot }}
-            <p class="text-gray-500 text-xs"> © 2026 All Right Reserved</p>
+            <p class="mt-6 text-xs text-neutral-500">© 2026 All Right Reserved</p>
         </div>
     </main>
     @livewireScripts
