@@ -4,7 +4,10 @@
     'kelas' => '-',
 ])
 
-<section class="overflow-hidden rounded-[28px] bg-gradient-to-br from-red-950 via-red-900 to-red-700 px-5 py-8 text-white shadow-lg shadow-red-950/10 sm:px-9 sm:py-12 lg:px-12 lg:py-14">
+<section
+    class="overflow-hidden rounded-[28px] bg-gradient-to-br from-red-600 via-red-700 to-red-950 px-5 py-8 text-white shadow-lg shadow-red-950/10 sm:px-9 sm:py-12 lg:px-12 lg:py-14"
+    style="background-image: linear-gradient(135deg, #dc2626 0%, #991b1b 52%, #450a0a 100%);"
+>
     <div class="flex min-h-36 items-center justify-between gap-3 sm:min-h-48 sm:gap-6 lg:min-h-56">
         <div class="flex min-w-0 items-center gap-4 sm:gap-7">
             <img
